@@ -73,7 +73,7 @@ bullets = [
 [[competitions]]
 name = "ICPC competitor"
 team_name = "TripleT"
-tag = "Tecnologico de Monterrey"
+tags = ["Tecnologico de Monterrey"]
 bullets = ["Competing in ICPC as part of Tec de Monterrey, developing algorithmic problem-solving under pressure."]
 date = "2026 - present"
 
