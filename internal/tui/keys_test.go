@@ -24,11 +24,38 @@ func newTestModel(projects int) Model {
 	return New(&resume.Resume{Projects: make([]resume.Project, projects)})
 }
 
+var specialKeys = map[string]tea.KeyPressMsg{
+	"up":     {Code: tea.KeyUp},
+	"down":   {Code: tea.KeyDown},
+	"left":   {Code: tea.KeyLeft},
+	"right":  {Code: tea.KeyRight},
+	"enter":  {Code: tea.KeyEnter},
+	"esc":    {Code: tea.KeyEscape},
+	"tab":    {Code: tea.KeyTab},
+	"ctrl+c": {Code: 'c', Mod: tea.ModCtrl},
+}
+
+func keyMsg(k string) tea.KeyPressMsg {
+	if msg, ok := specialKeys[k]; ok {
+		return msg
+	}
+	return tea.KeyPressMsg{Code: []rune(k)[0], Text: k}
+}
+
 func press(m Model, keys ...string) Model {
 	for _, k := range keys {
-		m, _ = m.handleKey(k)
+		next, _ := m.Update(keyMsg(k))
+		m = next.(Model)
 	}
 	return m
+}
+
+func TestKeyMsg(t *testing.T) {
+	for _, k := range []string{"j", "G", "q", "up", "down", "left", "right", "enter", "esc", "tab", "ctrl+c"} {
+		if got := keyMsg(k).String(); got != k {
+			t.Errorf("keyMsg(%q).String() = %q", k, got)
+		}
+	}
 }
 
 func TestHandleKey(t *testing.T) {
@@ -145,7 +172,7 @@ func TestHandleKeyNoProjects(t *testing.T) {
 func TestQuitKeys(t *testing.T) {
 	for _, key := range []string{"q", "ctrl+c"} {
 		t.Run(key, func(t *testing.T) {
-			_, cmd := newTestModel(1).handleKey(key)
+			_, cmd := newTestModel(1).Update(keyMsg(key))
 			if cmd == nil {
 				t.Fatal("want a quit command, got nil")
 			}
