@@ -6,16 +6,19 @@ import (
 )
 
 type keyMap struct {
-	Up     key.Binding
-	Down   key.Binding
-	Top    key.Binding
-	Bottom key.Binding
-	Tab    key.Binding
-	Open   key.Binding
-	Back   key.Binding
-	Quit   key.Binding
-	Move   key.Binding
-	Scroll key.Binding
+	Up      key.Binding
+	Down    key.Binding
+	Top     key.Binding
+	Bottom  key.Binding
+	Tab     key.Binding
+	Open    key.Binding
+	Back    key.Binding
+	Quit    key.Binding
+	Move    key.Binding
+	Scroll  key.Binding
+	Section key.Binding
+	Prev    key.Binding
+	Next    key.Binding
 }
 
 var keys = keyMap{
@@ -59,6 +62,12 @@ var keys = keyMap{
 		key.WithKeys("j", "k"),
 		key.WithHelp("j/k", "scroll"),
 	),
+	Section: key.NewBinding(
+		key.WithKeys("h", "l"),
+		key.WithHelp("h/l", "section"),
+	),
+	Prev: key.NewBinding(key.WithKeys("h", "left")),
+	Next: key.NewBinding(key.WithKeys("l", "right")),
 }
 
 func (m Model) handleKey(msg tea.KeyPressMsg) (Model, tea.Cmd) {
@@ -66,6 +75,8 @@ func (m Model) handleKey(msg tea.KeyPressMsg) (Model, tea.Cmd) {
 	switch {
 	case key.Matches(msg, keys.Quit):
 		return m, tea.Quit
+	case m.layout == layoutCompact:
+		return m.compactKey(msg), nil
 	case key.Matches(msg, keys.Tab):
 		if m.focus == focusSidebar {
 			m.focus = focusPanel
@@ -153,6 +164,16 @@ func (m Model) setSection(s Section) Model {
 }
 
 func (m Model) helpKeys() []key.Binding {
+	if m.layout == layoutCompact {
+		if m.inDetail {
+			return []key.Binding{keys.Section, keys.Scroll, keys.Back, keys.Quit}
+		}
+		if m.section == sectionProjects {
+			return []key.Binding{keys.Section, keys.Move, keys.Open, keys.Quit}
+		}
+		return []key.Binding{keys.Section, keys.Scroll, keys.Quit}
+	}
+
 	if m.focus == focusSidebar {
 		return []key.Binding{keys.Move, keys.Open, keys.Tab, keys.Quit}
 	}
@@ -161,4 +182,21 @@ func (m Model) helpKeys() []key.Binding {
 	}
 	return []key.Binding{keys.Scroll, keys.Top, keys.Bottom, keys.Back, keys.Tab, keys.Quit}
 
+}
+
+func (m Model) compactKey(msg tea.KeyPressMsg) Model {
+	switch {
+	case key.Matches(msg, keys.Prev):
+		return m.setSection(max(m.section-1, sectionAbout))
+
+	case key.Matches(msg, keys.Next):
+		return m.setSection(min(m.section+1, sectionContact))
+
+	case key.Matches(msg, keys.Back) && !m.inDetail:
+		return m
+	case m.section == sectionProjects && !m.inDetail:
+		return m.projectListKey(msg)
+	default:
+		return m.panelKey(msg)
+	}
 }

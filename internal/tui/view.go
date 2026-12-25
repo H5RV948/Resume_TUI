@@ -21,6 +21,13 @@ func (m Model) View() tea.View {
 	content := m.headerView() + "\n" + panes + "\n" + m.helpView()
 	content = lipgloss.PlaceHorizontal(m.width, lipgloss.Center, content)
 
+	switch m.layout {
+	case layoutTooSmall:
+		content = m.tooSmallView()
+	case layoutCompact:
+		content = m.compactView()
+	}
+
 	v := tea.NewView(content)
 	v.AltScreen = true
 
@@ -119,6 +126,10 @@ func (m Model) sectionContent(width int) string {
 
 // Espacio dentro de la caja, sin borde ni padding.
 func (m Model) contentSize() (width, height int) {
+	if m.layout == layoutCompact {
+		return m.width - 6, m.height - 7
+	}
+
 	return min(m.width, maxWidth) - sidebarWidth - 6, max(m.height-6, 0)
 }
 
@@ -150,4 +161,30 @@ func (m Model) scrollbarView() string {
 	row := m.scroll * (height - 1) / last
 
 	return strings.Repeat("\n", row) + dimStyle.Render("▐")
+}
+
+func (m Model) tooSmallView() string {
+	msg := dimStyle.Width(m.width).Align(lipgloss.Center).
+		Render("terminal too small — resize to continue")
+	return lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, msg)
+}
+
+func (m Model) tabsView() string {
+	left, right := "", ""
+	if m.section > sectionAbout {
+		left = "‹ " + (m.section - 1).String() + " · "
+	}
+	if m.section < sectionContact {
+		right = " · " + (m.section + 1).String() + " ›"
+	}
+
+	current := strings.ToUpper(m.section.String())
+	return dimStyle.Render(left) + titleStyle.Render(current) + dimStyle.Render(right)
+}
+
+func (m Model) compactView() string {
+	return m.headerView() + "\n" +
+		m.tabsView() + "\n" +
+		m.panelView(m.width, m.height-3) + "\n" +
+		m.helpView()
 }

@@ -86,9 +86,25 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
 		m.height = msg.Height
+		m.layout = layoutFor(m.width, m.height)
+		if m.layout == layoutCompact {
+			m.focus = focusPanel
+		}
 		m.scroll = min(m.scroll, m.maxScroll())
 	case tea.KeyPressMsg:
 		return m.handleKey(msg)
 	}
 	return m, nil
+}
+
+func layoutFor(width, height int) Layout {
+	if width < 40 || height < 15 {
+		return layoutTooSmall
+	}
+
+	if width < 70 {
+		return layoutCompact
+	}
+
+	return layoutFull
 }
