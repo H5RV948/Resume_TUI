@@ -86,7 +86,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width = msg.Width
 		m.height = msg.Height
-
+		m.scroll = min(m.scroll, m.maxScroll())
 	case tea.KeyPressMsg:
 		return m.handleKey(msg)
 	}

@@ -124,13 +124,13 @@ func (m Model) projectListKey(msg tea.KeyPressMsg) Model {
 func (m Model) panelKey(msg tea.KeyPressMsg) Model {
 	switch {
 	case key.Matches(msg, keys.Down):
-		m.scroll++
+		m.scroll = min(m.scroll+1, m.maxScroll())
 	case key.Matches(msg, keys.Up):
 		m.scroll = max(m.scroll-1, 0)
 	case key.Matches(msg, keys.Top):
 		m.scroll = 0
 	case key.Matches(msg, keys.Bottom):
-		// TODO(step 4): jump to bottom once content height is known.
+		m.scroll = m.maxScroll()
 	case key.Matches(msg, keys.Back):
 		if m.inDetail {
 			m.inDetail = false // detail → list, focus stays on the panel
@@ -159,5 +159,6 @@ func (m Model) helpKeys() []key.Binding {
 	if m.section == sectionProjects && !m.inDetail {
 		return []key.Binding{keys.Move, keys.Open, keys.Back, keys.Tab, keys.Quit}
 	}
-	return []key.Binding{keys.Scroll, keys.Top, keys.Back, keys.Tab, keys.Quit}
+	return []key.Binding{keys.Scroll, keys.Top, keys.Bottom, keys.Back, keys.Tab, keys.Quit}
+
 }

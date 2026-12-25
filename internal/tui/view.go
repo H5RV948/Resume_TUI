@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strings"
+
 	"charm.land/bubbles/v2/help"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
@@ -56,7 +58,13 @@ func (m Model) panelView(width, height int) string {
 		style = style.BorderForeground(borderFocus)
 	}
 
-	return style.Width(width).Height(height).Render("texto de relleno")
+	contentWidth, _ := m.contentSize()
+	content := lipgloss.JoinHorizontal(lipgloss.Top,
+		lipgloss.NewStyle().Width(contentWidth).Render(m.visibleContent()),
+		m.scrollbarView(),
+	)
+	return style.Width(width).Height(height).Padding(1, 1, 1, 2).Render(content)
+
 }
 
 func itemView(label string, selected, focused bool, width int) string {
@@ -87,4 +95,59 @@ func (m Model) helpView() string {
 	h.SetWidth(min(m.width, maxWidth))
 
 	return h.ShortHelpView(m.helpKeys())
+}
+
+func (m Model) sectionContent(width int) string {
+	switch m.section {
+	case sectionAbout:
+		return m.aboutView(width)
+	case sectionExperience:
+		return m.experienceView(width)
+	case sectionProjects:
+		if m.inDetail {
+			return m.projectDetailView(width)
+		}
+		return m.projectListView(width)
+	case sectionContact:
+		return m.contactView(width)
+	case sectionSkills:
+		return m.skillsView(width)
+	default:
+		return dimStyle.Render("nothing here yet")
+	}
+}
+
+// Espacio dentro de la caja, sin borde ni padding.
+func (m Model) contentSize() (width, height int) {
+	return min(m.width, maxWidth) - sidebarWidth - 6, max(m.height-6, 0)
+}
+
+func (m Model) contentLines() []string {
+	width, _ := m.contentSize()
+	content := strings.TrimRight(m.sectionContent(width), "\n")
+	return strings.Split(content, "\n")
+}
+
+func (m Model) visibleContent() string {
+	_, height := m.contentSize()
+	lines := m.contentLines()
+	start := min(m.scroll, len(lines))
+	end := min(start+height, len(lines))
+	return strings.Join(lines[start:end], "\n")
+}
+
+func (m Model) maxScroll() int {
+	_, height := m.contentSize()
+	return max(len(m.contentLines())-height, 0)
+}
+
+func (m Model) scrollbarView() string {
+	_, height := m.contentSize()
+	last := m.maxScroll()
+	if last == 0 || height == 0 {
+		return ""
+	}
+	row := m.scroll * (height - 1) / last
+
+	return strings.Repeat("\n", row) + dimStyle.Render("▐")
 }

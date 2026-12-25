@@ -1,6 +1,6 @@
 [personal]
 name = "Santiago Reyes Vizcarra"
-email = "santirey3s11@gmail.com"
+email = "sreyesvizcarra@gmail.com"
 profile = "Computer Science student and Cybersecurity Intern at NIC México with Security+, focused on infrastructure security. Run a Proxmox homelab with private networking and automated TLS, and build security tooling in Go. Enjoy automating repetitive work and explaining technical topics to non-technical audiences."
 location = "Monterrey, Mexico"
 github = "https://github.com/H5RV948"
@@ -56,6 +56,8 @@ bullets = [
 
 [[projects]]
 name = "SRVlab Homelab"
+description = "self-hosted Proxmox lab and services"
+repo = "github.com/H5RV948/SRV-homelab"
 tags = ["Proxmox", "Tailscale", "Traefik", "Home Assistant"]
 date = "2026 – Present"
 bullets = [
@@ -66,6 +68,8 @@ bullets = [
 
 [[projects]]
 name = "Go-vulns"
+description = "concurrent web security scanner in Go"
+repo = "github.com/H5RV948/Go-vulns"
 tags = ["Go", "Docker", "Concurrent Systems"]
 date = "2026"
 bullets = [
@@ -76,6 +80,8 @@ bullets = [
 
 [[projects]]
 name = "Resume_TUI"
+description = "the terminal resume you're looking at"
+repo = "github.com/H5RV948/Resume_TUI"
 tags = ["Rust", "Docker"]
 date = "2026"
 bullets = [

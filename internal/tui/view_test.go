@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -73,7 +74,7 @@ func TestViewSize(t *testing.T) {
 }
 
 func TestHelpView(t *testing.T) {
-	const scrollHelp = "j/k scroll   g top   esc back   tab switch pane   q quit"
+	const scrollHelp = "j/k scroll   g top   G bottom   esc back   tab switch pane   q quit"
 
 	tests := []struct {
 		name string
@@ -94,5 +95,86 @@ func TestHelpView(t *testing.T) {
 				t.Errorf("\n got: %q\nwant: %q", got, tc.want)
 			}
 		})
+	}
+}
+
+func longModel(t *testing.T, width, height int) Model {
+	t.Helper()
+	bullets := make([]string, 40)
+	for i := range bullets {
+		bullets[i] = fmt.Sprintf("bullet-%02d", i)
+	}
+	m := New(&resume.Resume{Experience: []resume.Experience{{Organization: "Acme", Bullets: bullets}}})
+	next, _ := m.setSection(sectionExperience).Update(tea.WindowSizeMsg{Width: width, Height: height})
+	return next.(Model)
+}
+
+func TestScroll(t *testing.T) {
+	m := press(longModel(t, 90, 20), "l")
+
+	if got := ansi.Strip(m.View().Content); !strings.Contains(got, "Acme") || strings.Contains(got, "bullet-39") {
+		t.Errorf("want the top of the content:\n%s", got)
+	}
+
+	m = press(m, "G")
+	got := ansi.Strip(m.View().Content)
+	if strings.Contains(got, "Acme") || !strings.Contains(got, "bullet-39") {
+		t.Errorf("G should show the bottom:\n%s", got)
+	}
+	if w, h := lipgloss.Width(got), lipgloss.Height(got); w != 90 || h != 20 {
+		t.Errorf("view is %dx%d, want 90x20", w, h)
+	}
+
+	bottom := m.scroll
+	if m = press(m, "j", "j", "k"); m.scroll != bottom-1 {
+		t.Errorf("scroll = %d, want %d: j must stop at the bottom", m.scroll, bottom-1)
+	}
+	if m = press(m, "g"); m.scroll != 0 {
+		t.Errorf("g should go to the top, scroll = %d", m.scroll)
+	}
+}
+
+func TestResizeClampsScroll(t *testing.T) {
+	m := press(longModel(t, 90, 20), "l", "G")
+	next, _ := m.Update(tea.WindowSizeMsg{Width: 90, Height: 100})
+	if got := next.(Model).scroll; got != 0 {
+		t.Errorf("scroll = %d after everything fits, want 0", got)
+	}
+}
+
+func TestViewBeforeFirstResize(t *testing.T) {
+	for s := sectionAbout; s <= sectionContact; s++ {
+		newTestModel(2).setSection(s).View() // must not panic at 0x0
+	}
+}
+
+func TestScrollbar(t *testing.T) {
+	m := press(longModel(t, 90, 20), "l")
+	last := m.maxScroll()
+	_, height := m.contentSize()
+
+	tests := []struct {
+		name        string
+		scroll, row int
+	}{
+		{"top", 0, 0},
+		{"middle", last / 2, (last / 2) * (height - 1) / last},
+		{"bottom", last, height - 1},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			m.scroll = tc.scroll
+			lines := strings.Split(ansi.Strip(m.View().Content), "\n")
+			for i, line := range lines {
+				// header, top border and top padding come before the content
+				if got, want := strings.HasSuffix(line, "▐ │"), i == tc.row+3; got != want {
+					t.Errorf("line %d: thumb = %v, want %v: %q", i, got, want, line)
+				}
+			}
+		})
+	}
+
+	if got := longModel(t, 90, 100).scrollbarView(); got != "" {
+		t.Errorf("no thumb expected when everything fits, got %q", got)
 	}
 }

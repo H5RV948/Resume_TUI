@@ -21,3 +21,4 @@ var dimStyle = lipgloss.NewStyle().Foreground(dim)
 var paneStyle = lipgloss.NewStyle().
 	Border(lipgloss.RoundedBorder()).
 	BorderForeground(border)
+var textStyle = lipgloss.NewStyle().Foreground(text)
