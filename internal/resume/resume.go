@@ -66,9 +66,10 @@ type Project struct {
 }
 
 type Certification struct {
-	Name   string `toml:"name"`
-	Date   string `toml:"date"`
-	Issuer string `toml:"issuer"`
+	Name    string   `toml:"name"`
+	Date    string   `toml:"date"`
+	Issuer  string   `toml:"issuer"`
+	Bullets []string `toml:"bullets"` // optional
 }
 
 type Competition struct {

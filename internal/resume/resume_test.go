@@ -263,3 +263,33 @@ repo = "github.com/jane/scanner"`, 1)
 		t.Errorf("tagline and repo must be optional, got: %v", err)
 	}
 }
+
+func TestCertificationBulletsAreOptional(t *testing.T) {
+	content := minimalTOML + `
+[[certifications]]
+name = "With bullets"
+date = "2026"
+issuer = "Acme"
+bullets = ["one", "two"]
+
+[[certifications]]
+name = "Without bullets"
+date = "2026"
+issuer = "Acme"
+`
+	r, err := Load(writeTOML(t, content))
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if err := r.Validate(); err != nil {
+		t.Fatalf("bullets should be optional: %v", err)
+	}
+
+	certs := r.Certifications[len(r.Certifications)-2:]
+	if got := len(certs[0].Bullets); got != 2 {
+		t.Errorf("got %d bullets, want 2", got)
+	}
+	if got := len(certs[1].Bullets); got != 0 {
+		t.Errorf("got %d bullets, want 0", got)
+	}
+}

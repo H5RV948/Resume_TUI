@@ -1,89 +1,93 @@
 [personal]
 name = "Santiago Reyes Vizcarra"
-tagline = "systems / appsec / security eng"
 email = "santirey3s11@gmail.com"
-profile = "Computer Science student at Tecnológico de Monterrey backed by CompTIA Security+ and Google Cybersecurity certifications, I focus on building and maintaining resilient systems. My practical experience spans IT infrastructure, endpoint security, and systems administration, where I diagnose and resolve complex technical challenges to keep operations running securely. Passionate about security and modern infrastructure, I bring a strong blend of technical problem-solving and operational focus to safeguard digital environments."
-location = "Monterrey"
+profile = "Computer Science student and Cybersecurity Intern at NIC México with Security+, focused on infrastructure security. Run a Proxmox homelab with private networking and automated TLS, and build security tooling in Go. Enjoy automating repetitive work and explaining technical topics to non-technical audiences."
+location = "Monterrey, Mexico"
 github = "https://github.com/H5RV948"
-linkedin = "https://www.linkedin.com/in/santiago-reyes-vizcarra"
+linkedin = "https://linkedin.com/in/santiago-reyes-vizcarra"
 
-[education] 
-institution = "Tecnologico de Monterrey"
-degree = "Bachelor in Computer Science"
+[education]
+institution = "Tecnológico de Monterrey"
+degree = "B.S. in Computer Science"
 gpa = "95.61/100"
-expected_graduation = "2029"
-distinctions =  ["Academic Talent Scholarship (50%)", "High-performance group CODEX"]
+expected_graduation = "June 2029"
+distinctions = [
+  "Academic Talent Scholarship (50%)",
+  "Completed the CODEX high-performance program",
+  "ICPC competitor representing Tec de Monterrey and placed 100th nationally",
+]
 
 [skills]
-networking = ["TCP/IP", "VPNs"]
-security = ["AAA", "CIA Triad", "VPNs", "Footprinting"]
-tools =  ["Splunk", "Metasploit", "Nmap", "Mimikatz", "cURL", "Cisco Packet Tracer"]
-systems =  ["Linux", "Windows", "Proxmox"]
-languages = ["Python", "C++","Go", "Rust", "SQL", "Bash"]
-spoken =  ["English (Fluent)", "Spanish (Native)", "German (Beginner)"]
-
-[[projects]]
-name = "SRVlab Homelab"
-tags = ["Proxmox", "Tailscale", "OpenSSH", "Linux", "Traefik"]
-bullets = [
-"Administered a self-hosted virtualization environment (Proxmox) supporting multiple services, managing uptime and remote access entirely via CLI/SSH",
-"Configured and maintained secure remote access (Tailscale VPN, OpenSSH) for distributed infrastructure, resolving connectivity and access issues independently",
-"Architected a dedicated security testing environment hosted on private Proxmox infrastructure, maintaining uninterrupted access to security tools and practice labs."
-]
-date = "2026 - Present"
-
-[[projects]]
-name = "Go-vulns Security Scanner"
-tags = ["Go", "HTTP", "CORS"]
-bullets = [
-"Developed an AppSec scanner in Go using a worker-pool model to audit web targets concurrently for broken CORS access controls and missing HTTP security headers.",
-"Handled low-level network I/O and TLS/HTTP handshakes using Go's net/http engine, enforcing strict context timeouts per socket connection to ensure system resilience under network latency.",
-"Delivered a production-ready CLI & Dockerized security tool designed for automated web application security testing and containerized vulnerability management."
-]
-date = "2026"
-
-[[projects]]
-name = "Multithreaded HTTP Server in Rust"
-tags = ["Rust", "TCP", "Systems Programming"]
-bullets = [
-"Implemented a TCP-level HTTP/1.1 server from scratch in Rust, handling concurrent requests via a thread pool.",
-"Applied Rust’s memory safety model to eliminate data races in concurrent connection handling.",
-]
-date = "2026"
-
-[[competitions]]
-name = "CTF Cybersecurity Week – Borregitos.exe"
-team_name = "Borregitos.exe"
-date = "October 2025"
-bullets = [
-"Achieved 4th national place in a capture-the-flag cybersecurity competition.",
-"Conducted OSINT reconnaissance and developed a macrovirus to exploit a vulnerability in the target machine.",
-"Applied nmap for port scanning and network enumeration during offensive security challenges."
-]
-
-[[competitions]]
-name = "HackMTY 2025"
-team_name = "PaySafe"
-date = "October 2025"
-tags = ["React", "Supabase", "SQL", "Gemini API", "ESP32"]
-bullets = [
-"Built a real-time driver monitoring system integrating ESP32 IoT sensors with a cloud database via Supabase.",
-"Architected SQL schema for real-time IoT-to-cloud data ingestion and surfaced insights via a Gemini API chatbot."
-]
-
-[[competitions]]
-name = "ICPC competitor"
-team_name = "TripleT"
-tags = ["Tecnologico de Monterrey"]
-bullets = ["Competing in ICPC as part of Tec de Monterrey, developing algorithmic problem-solving under pressure."]
-date = "2026 - present"
+systems = ["Linux", "Windows", "Proxmox", "LXC", "Docker", "Traefik"]
+networking = ["TCP/IP", "DNS", "TLS", "reverse proxies", "VPN (Tailscale)", "OpenSSH"]
+security = ["Access control", "patch compliance", "GRC", "vulnerability management", "web security headers/CORS", "footprinting"]
+languages = ["Python", "Go", "Rust", "Bash", "C++", "SQL"]
+tools = ["Nmap", "Metasploit", "cURL", "Excel (VBA)"]
+spoken = ["English (Fluent)", "Spanish (Native)", "German (Beginner)", "French (Beginner)"]
 
 [[certifications]]
-name = "CompTIA Security+"
-date = "Jan 2026"
+name = "CompTIA Security+ (SY0-701)"
+date = "January 2026"
 issuer = "CompTIA"
 
 [[certifications]]
 name = "Google Cybersecurity Professional Certificate"
-date = "Jan 2026"
+date = "January 2026"
 issuer = "Google"
+
+[[certifications]]
+name = "HTB CPTS (Certified Penetration Testing Specialist)"
+date = "In progress"
+issuer = "Hack The Box"
+bullets = [
+  "Footprinting of enterprise services (SMB, FTP, DNS, SNMP, MySQL) and network enumeration with Nmap",
+]
+
+[[experience]]
+role = "Cybersecurity Intern"
+organization = "NIC México"
+period = "Nov 2026 – Present"
+bullets = [
+  "Automated weekly endpoint, patch, backup and access-control reports with Excel VBA macros, saving ~2 hours/week",
+  "Cross-reference EDR, endpoint management and MDM data in weekly posture reports to flag unmanaged devices",
+  "Run the internal cybersecurity newsletter end to end, from research and writing to distribution",
+  "Helped build the 2027 cybersecurity plan activity calendar and security communications presentations",
+]
+
+[[projects]]
+name = "SRVlab Homelab"
+tags = ["Proxmox", "Tailscale", "Traefik", "Home Assistant"]
+date = "2026 – Present"
+bullets = [
+  "Run a Proxmox homelab of VMs and LXC containers, including a NAS, a Kali lab and a Fedora dev machine",
+  "Secured internal services with Traefik, automated TLS certificates (DNS-01) and private Tailscale access",
+  "Built Home Assistant and Traefik dashboards to monitor network traffic and UPS status",
+]
+
+[[projects]]
+name = "Go-vulns"
+tags = ["Go", "Docker", "Concurrent Systems"]
+date = "2026"
+bullets = [
+  "Built a concurrent Go CLI that scans web apps for missing security headers and CORS misconfigurations",
+  "Designed a pluggable Checker interface and worker pool so new scan checks plug in and run in parallel",
+  "Packaged as an open-source module with a multi-stage Dockerfile for reproducible, repeatable scan runs",
+]
+
+[[projects]]
+name = "Resume_TUI"
+tags = ["Rust", "Docker"]
+date = "2026"
+bullets = [
+  "Built a Rust/ratatui terminal UI portfolio with config-driven sections rendered from a single TOML file",
+  "Implemented a Drop-guard pattern ensuring safe terminal recovery even on runtime panics",
+]
+
+[[competitions]]
+name = "CTF Cybersecurity Week"
+team_name = "Borregitos.exe"
+date = "October 2025"
+bullets = [
+  "Achieved 4th place nationally in a Capture The Flag (CTF) cybersecurity competition",
+  "Performed OSINT reconnaissance and network enumeration (Nmap) to identify exposed services and weaknesses",
+]
